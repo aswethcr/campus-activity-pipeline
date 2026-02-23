@@ -1,0 +1,18 @@
+import csv
+from src.utils.db_connection import get_connection
+
+conn = get_connection()
+cursor = conn.cursor()
+
+with open("data/raw/rfid_logs.csv", "r") as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        cursor.execute(
+            "INSERT INTO rfid_logs VALUES (%s,%s,%s,%s)",
+            (row["student_id"], row["entry_time"], row["exit_time"], row["location"])
+        )
+
+conn.commit()
+cursor.close()
+conn.close()
+
